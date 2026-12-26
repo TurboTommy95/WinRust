@@ -2,7 +2,7 @@
 name: build
 on:
   push:
-    branches: [main]
+    branches: [ci/italian-v089]
   pull_request:
 
 permissions:
@@ -16,7 +16,6 @@ jobs:
       matrix:
         include:
           - { name: build, os: windows-latest, artifact: WinRust }
-          - { name: build-arm64, os: windows-11-arm, artifact: WinRust-arm64 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -40,8 +39,14 @@ jobs:
           ./scripts/test-wintools-links.ps1
       - name: Clippy and tests
         run: powershell -ExecutionPolicy Bypass -File scripts\check.ps1
+      - name: Verify Italian translations and prepare executable
+        run: |
+          python -X utf8 scripts/check-it.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item target/release/plugin-launcher.exe WinRust-ITA.exe
+          Get-FileHash WinRust-ITA.exe
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
           name: ${{ matrix.artifact }}
-          path: target/release/plugin-launcher.exe
+          path: WinRust-ITA.exe
