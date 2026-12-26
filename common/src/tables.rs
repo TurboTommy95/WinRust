@@ -9,8 +9,9 @@ pub fn extra(en: &str, or: &'static str) -> &'static str {
 
 /// Localize a WinRust Start menu shortcut without changing its path or pin identity.
 pub fn start_name(stem: &str) -> &str {
-    if stem.starts_with("WinRust ") && crate::lang!() == Lang::ZhTw {
-        return text(Lang::ZhTw, stem).unwrap_or(stem);
+    if stem.starts_with("WinRust ") {
+        let lang = crate::lang!();
+        if matches!(lang, Lang::ZhTw | Lang::It) { return text(lang, stem).unwrap_or(stem); }
     }
     stem
 }
