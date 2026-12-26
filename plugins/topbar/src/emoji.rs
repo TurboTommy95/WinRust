@@ -10,6 +10,10 @@ use windows_sys::Win32::Graphics::Gdi::{
 #[path = "emoji_data.rs"]
 mod emoji_data;
 use emoji_data::EMOJIS;
+#[path = "emoji_it.rs"]
+mod emoji_it;
+use emoji_it::{EMOJIS_IT, SYMBOLS_IT};
+use winrust_common::Lang;
 #[path = "emoji_tw.rs"]
 mod emoji_tw;
 use emoji_tw::{EMOJIS_TW, SYMBOLS_TW};
@@ -21,8 +25,14 @@ use state::*;
 use symbols::SYMBOLS;
 pub use state::show;
 
-fn labels_tw(sym_mode: bool) -> &'static [(&'static str, &'static str, &'static str)] {
-    if sym_mode { SYMBOLS_TW } else { EMOJIS_TW }
+fn labels(sym_mode: bool, lang: Lang) -> &'static [(&'static str, &'static str, &'static str)] {
+    match (lang, sym_mode) {
+        (Lang::It, true) => SYMBOLS_IT,
+        (Lang::It, false) => EMOJIS_IT,
+        (Lang::ZhTw, true) => SYMBOLS_TW,
+        (Lang::ZhTw, false) => EMOJIS_TW,
+        _ => &[],
+    }
 }
 
 const W_DP: i32 = 340;
@@ -302,17 +312,18 @@ mod tests {
 
     #[test]
     fn traditional_chinese_labels_match_and_keep_english_search() {
-        for (items, labels) in [(EMOJIS, EMOJIS_TW), (SYMBOLS, SYMBOLS_TW)] {
+        for (items, labels) in [(EMOJIS, EMOJIS_TW), (SYMBOLS, SYMBOLS_TW), (EMOJIS, EMOJIS_IT), (SYMBOLS, SYMBOLS_IT)] {
             assert_eq!(items.len(), labels.len());
             for (item, label) in items.iter().zip(labels) {
                 assert_eq!(item.ch, label.0);
                 assert!(!label.1.is_empty());
             }
         }
-        assert!(filter_localized(false, 0, "螃蟹", &[], true).contains(&"🦀"));
-        assert!(filter_localized(false, 0, "crab", &[], true).contains(&"🦀"));
-        assert!(filter_localized(false, 0, "螃蟹", &[], false).is_empty());
-        assert!(filter_localized(true, 0, "箭頭", &[], true).contains(&"→"));
+        assert!(filter_localized(false, 0, "螃蟹", &[], Lang::ZhTw).contains(&"🦀"));
+        assert!(filter_localized(false, 0, "granchio", &[], Lang::It).contains(&"🦀"));
+        assert!(filter_localized(false, 0, "crab", &[], Lang::ZhTw).contains(&"🦀"));
+        assert!(filter_localized(false, 0, "螃蟹", &[], Lang::En).is_empty());
+        assert!(filter_localized(true, 0, "箭頭", &[], Lang::ZhTw).contains(&"→"));
     }
 
     #[test]
