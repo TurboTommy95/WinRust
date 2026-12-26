@@ -41,4 +41,10 @@ fn isolated_switch() {
             assert_eq!(tables::extra("File search", "File search"), "Ricerca di file");
         }
     }
+    assert!(winrust_common::set_lang(Lang::It));
+    assert_eq!(fs::read_to_string(root.join("WinRust/lang.txt")).unwrap(), "it");
+    reload_lang();
+    assert_eq!(lang(), Lang::It);
+    assert_eq!(tables::extra("Untranslated test label", "Untranslated test label"), "Untranslated test label");
+    assert_eq!(tables::start_name("WinRust Notepad"), "WinRust Blocco note");
 }

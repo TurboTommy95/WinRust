@@ -30,7 +30,14 @@ def keys(lang):
 
 assert keys("Uk") and keys("It"), "empty static language table"
 errors.extend(sorted(keys("Uk") - keys("It")))
-print(f"{total} Italian UI calls, {len(keys('It'))} static keys, {len(errors)} errors")
+catalog = (root / "common/src/shortcuts/catalog.rs").read_text(encoding="utf-8")
+rows = catalog.split("actions! {", 1)[1].split("\n}", 1)[0].splitlines()
+shortcuts = [re.findall(shared["STRING"], row) for row in rows if row.strip() and not row.strip().startswith("//")]
+for fields in shortcuts:
+    if len(fields) != 10 or fields[-1] == '""':
+        errors.append(f"Incomplete shortcut row: {fields[:1]}")
+
+print(f"{total} Italian UI calls, {len(shortcuts)} shortcut labels, {len(keys('It'))} static keys, {len(errors)} errors")
 for error in errors:
     print(error)
 raise SystemExit(bool(errors))
