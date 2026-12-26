@@ -159,7 +159,7 @@ unsafe fn paint(h: HWND) {
     fill(dc, 0, 0, rc.right, p(TITLE_H), HEAD);
     draw_text(dc, t!("Сообщить о проблеме", "Report an issue", ja: "問題を報告", pt: "Reportar problema", zh: "报告问题", cs: "Nahlásit problém", es: "Informar de un problema", de: "Problem melden", fr: "Signaler un problème", tr: "Sorun bildir", tw: "回報問題", ko: "문제 신고", uk: "Повідомити про проблему", it: "Segnala un problema"), p(24), p(12), txt, 14, 700, sc);
     let types = [
-        t!("Ошибка", "Bug", ja: "バグ", pt: "Erro", zh: "错误", cs: "Chyba", es: "Error", de: "Fehler", fr: "Bogue", tr: "Hata", tw: "錯誤", ko: "버그", uk: "Помилка", it: "Bug"),
+        t!("Ошибка", "Bug", ja: "バグ", pt: "Erro", zh: "错误", cs: "Chyba", es: "Error", de: "Fehler", fr: "Bogue", tr: "Hata", tw: "錯誤", ko: "버그", uk: "Помилка", it: "Errore"),
         t!("Идея", "Idea", ja: "アイデア", pt: "Ideia", zh: "想法", cs: "Nápad", es: "Idea", de: "Idee", fr: "Idée", tr: "Fikir", tw: "想法", ko: "아이디어", uk: "Ідея", it: "Idea"),
         t!("Вопрос", "Question", ja: "質問", pt: "Pergunta", zh: "问题", cs: "Otázka", es: "Pregunta", de: "Frage", fr: "Question", tr: "Soru", tw: "問題", ko: "질문", uk: "Питання", it: "Domanda"),
         t!("Безопасность", "Security", ja: "セキュリティ", pt: "Segurança", zh: "安全", cs: "Zabezpečení", es: "Seguridad", de: "Sicherheit", fr: "Sécurité", tr: "Güvenlik", tw: "安全性", ko: "보안", uk: "Безпека", it: "Sicurezza"),
