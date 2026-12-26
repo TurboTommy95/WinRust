@@ -20,7 +20,6 @@ pub(crate) fn windows_ru(n: usize) -> String {
         Lang::Fr => if n == 1 { "fenêtre" } else { "fenêtres" },
         Lang::De => "Fenster",
         Lang::Es => if n == 1 { "ventana" } else { "ventanas" },
-        Lang::It => if n == 1 { "finestra" } else { "finestre" },
         Lang::Ru => match (n % 10, n % 100) {
             (1, x) if x != 11 => "окно",
             (2..=4, x) if !(12..=14).contains(&x) => "окна",
